@@ -1,8 +1,8 @@
 {
 	"@programName": "ZAP",
-	"@version": "2.17.0",
-	"@generated": "Sun, 1 Nov 2026 03:34:38",
-	"created": "2026-11-01T03:34:38.118710715Z",
+	"@version": "2.17.1",
+	"@generated": "Tue, 1 Dec 2026 13:21:57",
+	"created": "2026-12-01T13:21:57.130184963Z",
 	"insights":[
 		{
 			"level": "Low",
@@ -66,7 +66,7 @@
 			"site": "https://convergence.esante.gouv.fr",
 			"key": "insight.endpoint.ctype.image/png",
 			"description": "Percentage of endpoints with content type image/png",
-			"statistic": "7"
+			"statistic": "6"
 		},
 		{
 			"level": "Info",
@@ -75,6 +75,14 @@
 			"key": "insight.endpoint.ctype.image/svg+xml",
 			"description": "Percentage of endpoints with content type image/svg+xml",
 			"statistic": "6"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "https://convergence.esante.gouv.fr",
+			"key": "insight.endpoint.ctype.image/vnd.microsoft.icon",
+			"description": "Percentage of endpoints with content type image/vnd.microsoft.icon",
+			"statistic": "2"
 		},
 		{
 			"level": "Info",
@@ -90,7 +98,7 @@
 			"site": "https://convergence.esante.gouv.fr",
 			"key": "insight.endpoint.ctype.text/html",
 			"description": "Percentage of endpoints with content type text/html",
-			"statistic": "52"
+			"statistic": "53"
 		},
 		{
 			"level": "Info",
@@ -122,7 +130,7 @@
 			"site": "https://convergence.esante.gouv.fr",
 			"key": "insight.endpoint.total",
 			"description": "Count of total endpoints",
-			"statistic": "159"
+			"statistic": "158"
 		},
 		{
 			"level": "Info",
@@ -130,7 +138,7 @@
 			"site": "https://convergence.esante.gouv.fr",
 			"key": "insight.response.slow",
 			"description": "Percentage of slow responses",
-			"statistic": "84"
+			"statistic": "100"
 		}
 	],
 	"site":[ 
@@ -140,6 +148,36 @@
 			"@port": "443",
 			"@ssl": "true",
 			"alerts": [ 
+				{
+					"pluginid": "20020",
+					"alertRef": "20020-3",
+					"alert": "Apache HTTP Server Version with Known Vulnerabilities",
+					"name": "Apache HTTP Server Version with Known Vulnerabilities",
+					"riskcode": "3",
+					"confidence": "1",
+					"riskdesc": "High (Low)",
+					"desc": "<p>The server disclosed the version of a server side technology it is running via an HTTP response header, and that version is affected by known vulnerabilities. The version, header and vulnerabilities, listed by severity, are given in the other info. See the references for the details of each.</p><p>Note that some distributions backport security fixes without changing the version number, so check whether the fixes have actually been applied before reporting these as confirmed.</p>",
+					"instances":[ 
+						{
+							"id": "74",
+							"uri": "https://convergence.esante.gouv.fr/static/packages/typekit/jjx2ksb.css?v=7.3.3",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/static\/packages\/typekit\/jjx2ksb.css (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Apache/2.4.62",
+							"otherinfo": "The server disclosed that it is running Apache HTTP Server version 2.4.62 via the \"Server\" HTTP response header.\n\nThe version is followed by \"Red Hat\", so this is probably a distribution package. Distributions usually backport security fixes without changing the version, so some or all of the vulnerabilities listed may already be fixed.\n\n57 known vulnerabilities: 1 critical, 1 high, 21 medium, 34 low.\n\nCritical: CVE-2026-119618\n\nHigh: CVE-2026-106023\n\nMedium: CVE-2024-42516, CVE-2024-43394, CVE-2025-23048, CVE-2025-49812, CVE-2025-53020, CVE-2025-58098, CVE-2025-59775, CVE-2025-66200, CVE-2026-24072, CVE-2026-33006, CVE-2026-34355, CVE-2026-42528, CVE-2026-42535, CVE-2026-43951, CVE-2026-44119, CVE-2026-44186, CVE-2026-49975, CVE-2026-57941, CVE-2026-59685, CVE-2026-63292, CVE-2026-93546\n\nLow: CVE-2024-43204, CVE-2024-47252, CVE-2025-49630, CVE-2025-55753, CVE-2025-65082, CVE-2026-28780, CVE-2026-29167, CVE-2026-29168, CVE-2026-29169, CVE-2026-29170, CVE-2026-33007, CVE-2026-33523, CVE-2026-33857, CVE-2026-34032, CVE-2026-34059, CVE-2026-34356, CVE-2026-42356, CVE-2026-42536, CVE-2026-44185, CVE-2026-44631, CVE-2026-46729, CVE-2026-47360, CVE-2026-48005, CVE-2026-48913, CVE-2026-56153, CVE-2026-56154, CVE-2026-58415, CVE-2026-59797, CVE-2026-63045, CVE-2026-63686, CVE-2026-63718, CVE-2026-73636, CVE-2026-73637, CVE-2026-79768"
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Upgrade Apache HTTP Server to a supported version which includes fixes for the listed vulnerabilities. Also configure the server not to disclose its version, e.g. by setting \"ServerTokens Prod\" and \"ServerSignature Off\".</p>",
+					"otherinfo": "<p>The server disclosed that it is running Apache HTTP Server version 2.4.62 via the \"Server\" HTTP response header.</p><p></p><p>The version is followed by \"Red Hat\", so this is probably a distribution package. Distributions usually backport security fixes without changing the version, so some or all of the vulnerabilities listed may already be fixed.</p><p></p><p>57 known vulnerabilities: 1 critical, 1 high, 21 medium, 34 low.</p><p></p><p>Critical: CVE-2026-119618</p><p></p><p>High: CVE-2026-106023</p><p></p><p>Medium: CVE-2024-42516, CVE-2024-43394, CVE-2025-23048, CVE-2025-49812, CVE-2025-53020, CVE-2025-58098, CVE-2025-59775, CVE-2025-66200, CVE-2026-24072, CVE-2026-33006, CVE-2026-34355, CVE-2026-42528, CVE-2026-42535, CVE-2026-43951, CVE-2026-44119, CVE-2026-44186, CVE-2026-49975, CVE-2026-57941, CVE-2026-59685, CVE-2026-63292, CVE-2026-93546</p><p></p><p>Low: CVE-2024-43204, CVE-2024-47252, CVE-2025-49630, CVE-2025-55753, CVE-2025-65082, CVE-2026-28780, CVE-2026-29167, CVE-2026-29168, CVE-2026-29169, CVE-2026-29170, CVE-2026-33007, CVE-2026-33523, CVE-2026-33857, CVE-2026-34032, CVE-2026-34059, CVE-2026-34356, CVE-2026-42356, CVE-2026-42536, CVE-2026-44185, CVE-2026-44631, CVE-2026-46729, CVE-2026-47360, CVE-2026-48005, CVE-2026-48913, CVE-2026-56153, CVE-2026-56154, CVE-2026-58415, CVE-2026-59797, CVE-2026-63045, CVE-2026-63686, CVE-2026-63718, CVE-2026-73636, CVE-2026-73637, CVE-2026-79768</p>",
+					"reference": "<p>https://httpd.apache.org/security/vulnerabilities_24.html</p><p>https://httpd.apache.org/security/</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-119618</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-106023</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2024-42516</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2024-43394</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2025-23048</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2025-49812</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2025-53020</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2025-58098</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2025-59775</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2025-66200</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-24072</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-33006</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-34355</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-42528</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-42535</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-43951</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-44119</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-44186</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-49975</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-57941</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-59685</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-63292</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-93546</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2024-43204</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2024-47252</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2025-49630</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2025-55753</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2025-65082</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-28780</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-29167</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-29168</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-29169</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-29170</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-33007</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-33523</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-33857</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-34032</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-34059</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-34356</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-42356</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-42536</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-44185</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-44631</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-46729</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-47360</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-48005</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-48913</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-56153</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-56154</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-58415</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-59797</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-63045</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-63686</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-63718</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-73636</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-73637</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-79768</p>",
+					"cweid": "1395",
+					"wascid": "13",
+					"sourceid": "91"
+				},
 				{
 					"pluginid": "10003",
 					"alertRef": "10003",
@@ -151,7 +189,7 @@
 					"desc": "<p>The identified library appears to be vulnerable.</p>",
 					"instances":[ 
 						{
-							"id": "136",
+							"id": "137",
 							"uri": "https://convergence.esante.gouv.fr/static/packages/chart.js?v=6.5.2",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/static\/packages\/chart.js (v)",
 							"method": "GET",
@@ -161,7 +199,7 @@
 							"otherinfo": "The identified library chart.js, version 2.9.3 is vulnerable.\nCVE-2020-7746\nhttps://github.com/advisories/GHSA-h68q-55jf-x68w\n"
 						},
 						{
-							"id": "138",
+							"id": "136",
 							"uri": "https://convergence.esante.gouv.fr/static/packages/tinymce/js/tinymce/tinymce.min.js?v=6.5.2",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/static\/packages\/tinymce\/js\/tinymce\/tinymce.min.js (v)",
 							"method": "GET",
@@ -178,7 +216,7 @@
 					"reference": "<p>https://owasp.org/Top10/2021/A06_2021-Vulnerable_and_Outdated_Components/</p>",
 					"cweid": "1395",
 					"wascid": "-1",
-					"sourceid": "155"
+					"sourceid": "177"
 				},
 				{
 					"pluginid": "10038",
@@ -191,7 +229,7 @@
 					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
 					"instances":[ 
 						{
-							"id": "8",
+							"id": "12",
 							"uri": "https://convergence.esante.gouv.fr",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr",
 							"method": "GET",
@@ -201,7 +239,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "11",
+							"id": "72",
 							"uri": "https://convergence.esante.gouv.fr/",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/",
 							"method": "GET",
@@ -211,7 +249,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "86",
+							"id": "98",
 							"uri": "https://convergence.esante.gouv.fr/login/convergence/etabsante",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/login\/convergence\/etabsante",
 							"method": "GET",
@@ -221,9 +259,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "90",
-							"uri": "https://convergence.esante.gouv.fr/login/convergence/region",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/login\/convergence\/region",
+							"id": "53",
+							"uri": "https://convergence.esante.gouv.fr/mentions-legales/",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/mentions-legales\/",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -231,9 +269,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "94",
-							"uri": "https://convergence.esante.gouv.fr/mentions-legales/",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/mentions-legales\/",
+							"id": "48",
+							"uri": "https://convergence.esante.gouv.fr/sitemap.xml/",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/sitemap.xml\/",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -248,7 +286,7 @@
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP</p><p>https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html</p><p>https://www.w3.org/TR/CSP/</p><p>https://w3c.github.io/webappsec-csp/</p><p>https://web.dev/articles/csp</p><p>https://caniuse.com/#feat=contentsecuritypolicy</p><p>https://content-security-policy.com/</p>",
 					"cweid": "693",
 					"wascid": "15",
-					"sourceid": "1"
+					"sourceid": "9"
 				},
 				{
 					"pluginid": "10020",
@@ -261,7 +299,7 @@
 					"desc": "<p>X-Frame-Options (XFO) headers were found, a response with multiple XFO header entries may not be predictably treated by all user-agents.</p>",
 					"instances":[ 
 						{
-							"id": "2",
+							"id": "9",
 							"uri": "https://convergence.esante.gouv.fr",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr",
 							"method": "GET",
@@ -271,9 +309,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "92",
-							"uri": "https://convergence.esante.gouv.fr/conditions-generales-dutilisation/",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/conditions-generales-dutilisation\/",
+							"id": "70",
+							"uri": "https://convergence.esante.gouv.fr/",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/",
 							"method": "GET",
 							"param": "x-frame-options",
 							"attack": "",
@@ -281,7 +319,17 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "84",
+							"id": "100",
+							"uri": "https://convergence.esante.gouv.fr/glossaire/",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/glossaire\/",
+							"method": "GET",
+							"param": "x-frame-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "95",
 							"uri": "https://convergence.esante.gouv.fr/login/convergence/etabsante",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/login\/convergence\/etabsante",
 							"method": "GET",
@@ -291,17 +339,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "87",
-							"uri": "https://convergence.esante.gouv.fr/login/convergence/region",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/login\/convergence\/region",
-							"method": "GET",
-							"param": "x-frame-options",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
-						},
-						{
-							"id": "89",
+							"id": "51",
 							"uri": "https://convergence.esante.gouv.fr/mentions-legales/",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/mentions-legales\/",
 							"method": "GET",
@@ -318,7 +356,37 @@
 					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7034</p>",
 					"cweid": "1021",
 					"wascid": "15",
-					"sourceid": "6"
+					"sourceid": "9"
+				},
+				{
+					"pluginid": "90022",
+					"alertRef": "90022",
+					"alert": "Application Error Disclosure",
+					"name": "Application Error Disclosure",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>This page contains an error/warning message that may disclose sensitive information like the location of the file that produced the unhandled exception. This information can be used to launch further attacks against the web application. The alert could be a false positive if the error message is found inside a documentation page.</p>",
+					"instances":[ 
+						{
+							"id": "157",
+							"uri": "https://convergence.esante.gouv.fr/accounts/register/etablissement-sante/step/editeur_identite/",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/accounts\/register\/etablissement-sante\/step\/editeur_identite\/ ()(captcha_0,captcha_1,csrfmiddlewaretoken,email,first_name,gender,last_name,mot_de_passe,mot_de_passe_confirmation,phone_number,username)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "HTTP/1.1 500 Internal Server Error",
+							"otherinfo": ""
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Review the source code of this page. Implement custom error pages. Consider implementing a mechanism to provide a unique error reference/identifier to the client (browser) while logging the details on the server side and not exposing them to the user.</p>",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "550",
+					"wascid": "13",
+					"sourceid": "301"
 				},
 				{
 					"pluginid": "10010",
@@ -331,7 +399,7 @@
 					"desc": "<p>A cookie has been set without the HttpOnly flag, which means that the cookie can be accessed by JavaScript. If a malicious script can be run on this page then the cookie will be accessible and can be transmitted to another site. If this is a session cookie then session hijacking may be possible.</p>",
 					"instances":[ 
 						{
-							"id": "10",
+							"id": "16",
 							"uri": "https://convergence.esante.gouv.fr",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr",
 							"method": "GET",
@@ -341,7 +409,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "176",
+							"id": "162",
 							"uri": "https://convergence.esante.gouv.fr/login/?next=/home/",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/login\/ (next)",
 							"method": "GET",
@@ -349,9 +417,19 @@
 							"attack": "",
 							"evidence": "Set-Cookie: login-next",
 							"otherinfo": ""
+						},
+						{
+							"id": "4",
+							"uri": "https://convergence.esante.gouv.fr/robots.txt",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/robots.txt",
+							"method": "GET",
+							"param": "django_language",
+							"attack": "",
+							"evidence": "Set-Cookie: django_language",
+							"otherinfo": ""
 						}
 					],
-					"count": "2",
+					"count": "3",
 					"systemic": false,
 					"solution": "<p>Ensure that the HttpOnly flag is set for all cookies.</p>",
 					"otherinfo": "",
@@ -371,7 +449,7 @@
 					"desc": "<p>A cookie has been set without the secure flag, which means that the cookie can be accessed via unencrypted connections.</p>",
 					"instances":[ 
 						{
-							"id": "17",
+							"id": "18",
 							"uri": "https://convergence.esante.gouv.fr",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr",
 							"method": "GET",
@@ -381,7 +459,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "19",
+							"id": "13",
 							"uri": "https://convergence.esante.gouv.fr",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr",
 							"method": "GET",
@@ -391,17 +469,17 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "15",
-							"uri": "https://convergence.esante.gouv.fr/",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/",
+							"id": "6",
+							"uri": "https://convergence.esante.gouv.fr/robots.txt",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/robots.txt",
 							"method": "GET",
-							"param": "sessionid",
+							"param": "django_language",
 							"attack": "",
-							"evidence": "Set-Cookie: sessionid",
+							"evidence": "Set-Cookie: django_language",
 							"otherinfo": ""
 						},
 						{
-							"id": "49",
+							"id": "7",
 							"uri": "https://convergence.esante.gouv.fr/robots.txt",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/robots.txt",
 							"method": "GET",
@@ -411,7 +489,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "3",
+							"id": "2",
 							"uri": "https://convergence.esante.gouv.fr/sitemap.xml",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/sitemap.xml",
 							"method": "GET",
@@ -441,7 +519,7 @@
 					"desc": "<p>A cookie has been set without the SameSite attribute, which means that the cookie can be sent as a result of a 'cross-site' request. The SameSite attribute is an effective counter measure to cross-site request forgery, cross-site script inclusion, and timing attacks.</p>",
 					"instances":[ 
 						{
-							"id": "13",
+							"id": "17",
 							"uri": "https://convergence.esante.gouv.fr",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr",
 							"method": "GET",
@@ -451,7 +529,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "177",
+							"id": "163",
 							"uri": "https://convergence.esante.gouv.fr/login/?next=/home/",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/login\/ (next)",
 							"method": "GET",
@@ -459,9 +537,19 @@
 							"attack": "",
 							"evidence": "Set-Cookie: login-next",
 							"otherinfo": ""
+						},
+						{
+							"id": "5",
+							"uri": "https://convergence.esante.gouv.fr/robots.txt",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/robots.txt",
+							"method": "GET",
+							"param": "django_language",
+							"attack": "",
+							"evidence": "Set-Cookie: django_language",
+							"otherinfo": ""
 						}
 					],
-					"count": "2",
+					"count": "3",
 					"systemic": false,
 					"solution": "<p>Ensure that the SameSite attribute is set to either 'lax' or ideally 'strict' for all cookies.</p>",
 					"otherinfo": "",
@@ -481,7 +569,7 @@
 					"desc": "<p>Cross-Origin-Embedder-Policy header is a response header that prevents a document from loading any cross-origin resources that don't explicitly grant the document permission (using CORP or CORS).</p>",
 					"instances":[ 
 						{
-							"id": "32",
+							"id": "36",
 							"uri": "https://convergence.esante.gouv.fr",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr",
 							"method": "GET",
@@ -491,7 +579,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "28",
+							"id": "88",
 							"uri": "https://convergence.esante.gouv.fr/",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/",
 							"method": "GET",
@@ -501,27 +589,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "97",
-							"uri": "https://convergence.esante.gouv.fr/login/convergence/etabsante",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/login\/convergence\/etabsante",
-							"method": "GET",
-							"param": "Cross-Origin-Embedder-Policy",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
-						},
-						{
-							"id": "107",
-							"uri": "https://convergence.esante.gouv.fr/login/convergence/region",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/login\/convergence\/region",
-							"method": "GET",
-							"param": "Cross-Origin-Embedder-Policy",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
-						},
-						{
-							"id": "110",
+							"id": "61",
 							"uri": "https://convergence.esante.gouv.fr/mentions-legales/",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/mentions-legales\/",
 							"method": "GET",
@@ -531,7 +599,7 @@
 							"otherinfo": ""
 						}
 					],
-					"count": "5",
+					"count": "3",
 					"systemic": false,
 					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Embedder-Policy header appropriately, and that it sets the Cross-Origin-Embedder-Policy header to 'require-corp' for documents.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Embedder-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-embedder-policy).</p>",
 					"otherinfo": "",
@@ -551,7 +619,7 @@
 					"desc": "<p>Cross-Origin-Resource-Policy header is an opt-in header designed to counter side-channels attacks like Spectre. Resource should be specifically set as shareable amongst different origins.</p>",
 					"instances":[ 
 						{
-							"id": "31",
+							"id": "35",
 							"uri": "https://convergence.esante.gouv.fr",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr",
 							"method": "GET",
@@ -561,9 +629,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "27",
-							"uri": "https://convergence.esante.gouv.fr/",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/",
+							"id": "60",
+							"uri": "https://convergence.esante.gouv.fr/mentions-legales/",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/mentions-legales\/",
 							"method": "GET",
 							"param": "Cross-Origin-Resource-Policy",
 							"attack": "",
@@ -571,29 +639,29 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "96",
-							"uri": "https://convergence.esante.gouv.fr/login/convergence/etabsante",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/login\/convergence\/etabsante",
-							"method": "GET",
-							"param": "Cross-Origin-Resource-Policy",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
-						},
-						{
-							"id": "106",
-							"uri": "https://convergence.esante.gouv.fr/login/convergence/region",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/login\/convergence\/region",
-							"method": "GET",
-							"param": "Cross-Origin-Resource-Policy",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
-						},
-						{
-							"id": "52",
+							"id": "79",
 							"uri": "https://convergence.esante.gouv.fr/robots.txt",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/robots.txt",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "82",
+							"uri": "https://convergence.esante.gouv.fr/static/img/favicon16_ans.png",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/static\/img\/favicon16_ans.png",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "76",
+							"uri": "https://convergence.esante.gouv.fr/static/packages/typekit/jjx2ksb.css?v=7.3.3",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/static\/packages\/typekit\/jjx2ksb.css (v)",
 							"method": "GET",
 							"param": "Cross-Origin-Resource-Policy",
 							"attack": "",
@@ -621,7 +689,7 @@
 					"desc": "<p>The full path of files which might be sensitive has been exposed to the client.</p>",
 					"instances":[ 
 						{
-							"id": "143",
+							"id": "62",
 							"uri": "https://convergence.esante.gouv.fr/sitemap.xml/",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/sitemap.xml\/",
 							"method": "GET",
@@ -631,7 +699,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "163",
+							"id": "158",
 							"uri": "https://convergence.esante.gouv.fr/accounts/register/etablissement-sante/step/editeur_identite/",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/accounts\/register\/etablissement-sante\/step\/editeur_identite\/ ()(captcha_0,captcha_1,csrfmiddlewaretoken,email,first_name,gender,last_name,mot_de_passe,mot_de_passe_confirmation,phone_number,username)",
 							"method": "POST",
@@ -641,7 +709,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "160",
+							"id": "153",
 							"uri": "https://convergence.esante.gouv.fr/login/convergence/etabsante",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/login\/convergence\/etabsante ()(csrfmiddlewaretoken,password,username)",
 							"method": "POST",
@@ -651,7 +719,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "162",
+							"id": "156",
 							"uri": "https://convergence.esante.gouv.fr/login/convergence/region",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/login\/convergence\/region ()(csrfmiddlewaretoken,password,username)",
 							"method": "POST",
@@ -668,7 +736,7 @@
 					"reference": "<p>https://owasp.org/www-community/attacks/Full_Path_Disclosure</p>",
 					"cweid": "209",
 					"wascid": "13",
-					"sourceid": "180"
+					"sourceid": "10"
 				},
 				{
 					"pluginid": "10063",
@@ -681,7 +749,7 @@
 					"desc": "<p>Permissions Policy Header is an added layer of security that helps to restrict from unauthorized access or usage of browser/client features by web resources. This policy ensures the user privacy by limiting or specifying the features of the browsers can be used by the web resources. Permissions Policy provides a set of standard HTTP headers that allow website owners to limit which features of browsers can be used by the page such as camera, microphone, location, full screen etc.</p>",
 					"instances":[ 
 						{
-							"id": "30",
+							"id": "34",
 							"uri": "https://convergence.esante.gouv.fr",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr",
 							"method": "GET",
@@ -691,7 +759,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "26",
+							"id": "86",
 							"uri": "https://convergence.esante.gouv.fr/",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/",
 							"method": "GET",
@@ -701,9 +769,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "95",
-							"uri": "https://convergence.esante.gouv.fr/login/convergence/etabsante",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/login\/convergence\/etabsante",
+							"id": "109",
+							"uri": "https://convergence.esante.gouv.fr/glossaire/",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/glossaire\/",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -711,19 +779,19 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "105",
-							"uri": "https://convergence.esante.gouv.fr/login/convergence/region",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/login\/convergence\/region",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
-						},
-						{
-							"id": "108",
+							"id": "59",
 							"uri": "https://convergence.esante.gouv.fr/mentions-legales/",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/mentions-legales\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "64",
+							"uri": "https://convergence.esante.gouv.fr/sitemap.xml/",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/sitemap.xml\/",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -751,9 +819,9 @@
 					"desc": "<p>The web/application server is leaking version information via the \"Server\" HTTP response header. Access to such information may facilitate attackers identifying other vulnerabilities your web/application server is subject to.</p>",
 					"instances":[ 
 						{
-							"id": "122",
-							"uri": "https://convergence.esante.gouv.fr/static/css/custom.css?v=6.5.4",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/static\/css\/custom.css (v)",
+							"id": "89",
+							"uri": "https://convergence.esante.gouv.fr/static/img/favicon.ico?v=7.3.3",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/static\/img\/favicon.ico (v)",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -761,9 +829,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "115",
-							"uri": "https://convergence.esante.gouv.fr/static/img/favicon16_ans.png?v=6.5.2",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/static\/img\/favicon16_ans.png (v)",
+							"id": "80",
+							"uri": "https://convergence.esante.gouv.fr/static/img/favicon16_ans.png",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/static\/img\/favicon16_ans.png",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -771,8 +839,8 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "116",
-							"uri": "https://convergence.esante.gouv.fr/static/packages/typekit/jjx2ksb.css?v=6.5.2",
+							"id": "68",
+							"uri": "https://convergence.esante.gouv.fr/static/packages/typekit/jjx2ksb.css?v=7.3.3",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/static\/packages\/typekit\/jjx2ksb.css (v)",
 							"method": "GET",
 							"param": "",
@@ -781,8 +849,8 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "124",
-							"uri": "https://convergence.esante.gouv.fr/static/style/main.css?v=6.5.3",
+							"id": "102",
+							"uri": "https://convergence.esante.gouv.fr/static/style/main.css?v=7.3.4",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/static\/style\/main.css (v)",
 							"method": "GET",
 							"param": "",
@@ -791,8 +859,8 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "118",
-							"uri": "https://convergence.esante.gouv.fr/static/style/print.css?v=6.5.2",
+							"id": "96",
+							"uri": "https://convergence.esante.gouv.fr/static/style/print.css?v=7.3.3",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/static\/style\/print.css (v)",
 							"method": "GET",
 							"param": "",
@@ -808,7 +876,7 @@
 					"reference": "<p>https://httpd.apache.org/docs/current/mod/core.html#servertokens</p><p>https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ff648552(v=pandp.10)</p><p>https://www.troyhunt.com/shhh-dont-let-your-response-headers/</p>",
 					"cweid": "497",
 					"wascid": "13",
-					"sourceid": "138"
+					"sourceid": "103"
 				},
 				{
 					"pluginid": "10111",
@@ -821,7 +889,7 @@
 					"desc": "<p>The given request has been identified as an authentication request. The 'Other Info' field contains a set of key=value lines which identify any relevant fields. If the request is in a context which has an Authentication Method set to \"Auto-Detect\" then this rule will change the authentication to match the request identified.</p>",
 					"instances":[ 
 						{
-							"id": "164",
+							"id": "159",
 							"uri": "https://convergence.esante.gouv.fr/login/convergence/ans",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/login\/convergence\/ans ()(csrfmiddlewaretoken,password,username)",
 							"method": "POST",
@@ -831,7 +899,7 @@
 							"otherinfo": "userParam=username\nuserValue=ZAP\npasswordParam=password\nreferer=https://convergence.esante.gouv.fr/login/convergence/ans\ncsrfToken=csrfmiddlewaretoken"
 						},
 						{
-							"id": "158",
+							"id": "151",
 							"uri": "https://convergence.esante.gouv.fr/login/convergence/etabsante",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/login\/convergence\/etabsante ()(csrfmiddlewaretoken,password,username)",
 							"method": "POST",
@@ -841,7 +909,7 @@
 							"otherinfo": "userParam=username\nuserValue=ZAP\npasswordParam=password\nreferer=https://convergence.esante.gouv.fr/login/convergence/etabsante\ncsrfToken=csrfmiddlewaretoken"
 						},
 						{
-							"id": "161",
+							"id": "155",
 							"uri": "https://convergence.esante.gouv.fr/login/convergence/region",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/login\/convergence\/region ()(csrfmiddlewaretoken,password,username)",
 							"method": "POST",
@@ -858,7 +926,7 @@
 					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/</p>",
 					"cweid": "-1",
 					"wascid": "-1",
-					"sourceid": "380"
+					"sourceid": "370"
 				},
 				{
 					"pluginid": "10094",
@@ -871,7 +939,7 @@
 					"desc": "<p>Base64 encoded data was disclosed by the application/web server. Note: in the interests of performance not all base64 strings in the response were analyzed individually, the entire response should be looked at by the analyst/security team/developer(s).</p>",
 					"instances":[ 
 						{
-							"id": "42",
+							"id": "22",
 							"uri": "https://convergence.esante.gouv.fr",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr",
 							"method": "GET",
@@ -881,7 +949,7 @@
 							"otherinfo": "~\uFFFD\uFFFD\u05EC\uFFFD\u05DFj\uFFFDm\uFFFD\uFFFD\uFFFDz\uFFFD\uFFFDy\u061A\uFFFD\uFFFD\\x001c\uFFFDg\uFFFD\uFFFD\uFFFD\u05FE\uFFFD\uFFFD>k\uFFFDZ\uFFFD\uFFFD^}\uFFFD\u079D\u01E6z{~D\uFFFD\uFFFDU\uFFFD.{"
 						},
 						{
-							"id": "37",
+							"id": "84",
 							"uri": "https://convergence.esante.gouv.fr/",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/",
 							"method": "GET",
@@ -891,7 +959,7 @@
 							"otherinfo": "~\uFFFD\uFFFD\u05EC\uFFFD\u05DFj\uFFFDm\uFFFD\uFFFD\uFFFDz\uFFFD\uFFFDy\u061A\uFFFD\uFFFD\\x001c\uFFFDg\uFFFD\uFFFD\uFFFD\u05FE\uFFFD\uFFFD>k\uFFFDZ\uFFFD\uFFFD^}\uFFFD\u079D\u01E6z{~D\uFFFD\uFFFDU\uFFFD.{"
 						},
 						{
-							"id": "127",
+							"id": "115",
 							"uri": "https://convergence.esante.gouv.fr/conditions-generales-dutilisation-ecare/",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/conditions-generales-dutilisation-ecare\/",
 							"method": "GET",
@@ -901,7 +969,7 @@
 							"otherinfo": "\uFFFD\uFFFDZ\uFFFD'?\uFFFD\uFFFD$j\\x0007\uFFFD\uFFFD6\uFFFDi6\uFFFD\uFFFD\uFFFD?\r\uFFFDZM\uFFFD\uFFFDz\u03F5"
 						},
 						{
-							"id": "123",
+							"id": "118",
 							"uri": "https://convergence.esante.gouv.fr/conditions-generales-dutilisation/",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/conditions-generales-dutilisation\/",
 							"method": "GET",
@@ -911,17 +979,7 @@
 							"otherinfo": "\uFFFD\uFFFDZ\uFFFD'?\uFFFD\uFFFD$j\\x0007\uFFFD\uFFFD6\uFFFDi6\uFFFD\uFFFD\uFFFD?\r\uFFFDZM\uFFFD\uFFFDz\u03F5"
 						},
 						{
-							"id": "147",
-							"uri": "https://convergence.esante.gouv.fr/doctrine-du-numerique-en-sante/",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/doctrine-du-numerique-en-sante\/",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "/static/packages/DataTables/DataTables-1",
-							"otherinfo": "\uFFFD\uFFFDZ\uFFFD'?\uFFFD\uFFFD$j\\x0007\uFFFD\uFFFD6\uFFFDi6\uFFFD\uFFFD\uFFFD?\r\uFFFDZM\uFFFD\uFFFDz\u03F5"
-						},
-						{
-							"id": "119",
+							"id": "108",
 							"uri": "https://convergence.esante.gouv.fr/glossaire/",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/glossaire\/",
 							"method": "GET",
@@ -931,7 +989,17 @@
 							"otherinfo": "\uFFFD\uFFFDZ\uFFFD'?\uFFFD\uFFFD$j\\x0007\uFFFD\uFFFD6\uFFFDi6\uFFFD\uFFFD\uFFFD?\r\uFFFDZM\uFFFD\uFFFDz\u03F5"
 						},
 						{
-							"id": "100",
+							"id": "142",
+							"uri": "https://convergence.esante.gouv.fr/login/?next=/convergence/home/",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/login\/ (next)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "/static/packages/DataTables/DataTables-1",
+							"otherinfo": "\uFFFD\uFFFDZ\uFFFD'?\uFFFD\uFFFD$j\\x0007\uFFFD\uFFFD6\uFFFDi6\uFFFD\uFFFD\uFFFD?\r\uFFFDZM\uFFFD\uFFFDz\u03F5"
+						},
+						{
+							"id": "110",
 							"uri": "https://convergence.esante.gouv.fr/login/convergence/etabsante",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/login\/convergence\/etabsante",
 							"method": "GET",
@@ -941,7 +1009,7 @@
 							"otherinfo": "\uFFFD\uFFFDZ\uFFFD'?\uFFFD\uFFFD$j\\x0007\uFFFD\uFFFD6\uFFFDi6\uFFFD\uFFFD\uFFFD?\r\uFFFDZM\uFFFD\uFFFDz\u03F5"
 						},
 						{
-							"id": "112",
+							"id": "128",
 							"uri": "https://convergence.esante.gouv.fr/login/convergence/region",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/login\/convergence\/region",
 							"method": "GET",
@@ -951,7 +1019,7 @@
 							"otherinfo": "\uFFFD\uFFFDZ\uFFFD'?\uFFFD\uFFFD$j\\x0007\uFFFD\uFFFD6\uFFFDi6\uFFFD\uFFFD\uFFFD?\r\uFFFDZM\uFFFD\uFFFDz\u03F5"
 						},
 						{
-							"id": "111",
+							"id": "57",
 							"uri": "https://convergence.esante.gouv.fr/mentions-legales/",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/mentions-legales\/",
 							"method": "GET",
@@ -961,7 +1029,7 @@
 							"otherinfo": "\uFFFD\uFFFDZ\uFFFD'?\uFFFD\uFFFD$j\\x0007\uFFFD\uFFFD6\uFFFDi6\uFFFD\uFFFD\uFFFD?\r\uFFFDZM\uFFFD\uFFFDz\u03F5"
 						},
 						{
-							"id": "139",
+							"id": "135",
 							"uri": "https://convergence.esante.gouv.fr/pictures/publish/148",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/pictures\/publish\/148",
 							"method": "GET",
@@ -971,7 +1039,7 @@
 							"otherinfo": "\\x0000\u053F\n\uFFFD\uFFFDz\uFFFD\\x001e\uFFFD\u01FF0D\uFFFD=\uFFFD?k\uFFFDZ\uFFFD\uFFFD\\x0004\\x000b\uFFFD\\x0002\uFFFDm6\uFFFD]4\uFFFD\uFFFD\uFFFD"
 						},
 						{
-							"id": "142",
+							"id": "56",
 							"uri": "https://convergence.esante.gouv.fr/sitemap.xml/",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/sitemap.xml\/",
 							"method": "GET",
@@ -988,7 +1056,7 @@
 					"reference": "<p>https://projects.webappsec.org/w/page/13246936/Information%20Leakage</p>",
 					"cweid": "319",
 					"wascid": "13",
-					"sourceid": "6"
+					"sourceid": "1"
 				},
 				{
 					"pluginid": "10027",
@@ -1001,7 +1069,7 @@
 					"desc": "<p>The response appears to contain suspicious comments which may help an attacker.</p>",
 					"instances":[ 
 						{
-							"id": "170",
+							"id": "167",
 							"uri": "https://convergence.esante.gouv.fr/static/packages/chart.js?v=6.5.2",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/static\/packages\/chart.js (v)",
 							"method": "GET",
@@ -1011,7 +1079,7 @@
 							"otherinfo": "The following pattern was used: \\bQUERY\\b and was detected in likely comment: \"// Let's keep track of this added resizer and thus avoid DOM query when removing it.\", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "167",
+							"id": "164",
 							"uri": "https://convergence.esante.gouv.fr/static/packages/chart.js?v=6.5.2",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/static\/packages\/chart.js (v)",
 							"method": "GET",
@@ -1021,7 +1089,7 @@
 							"otherinfo": "The following pattern was used: \\bLATER\\b and was detected 2 times, the first in likely comment: \"// non reset case handled later\", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "169",
+							"id": "166",
 							"uri": "https://convergence.esante.gouv.fr/static/packages/chart.js?v=6.5.2",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/static\/packages\/chart.js (v)",
 							"method": "GET",
@@ -1031,7 +1099,7 @@
 							"otherinfo": "The following pattern was used: \\bDEBUG\\b and was detected in likely comment: \"// DEBUG ONLY\", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "172",
+							"id": "169",
 							"uri": "https://convergence.esante.gouv.fr/static/packages/chart.js?v=6.5.2",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/static\/packages\/chart.js (v)",
 							"method": "GET",
@@ -1041,7 +1109,7 @@
 							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected 17 times, the first in likely comment: \"// user specified callback to fire on each step of the animation\", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "175",
+							"id": "172",
 							"uri": "https://convergence.esante.gouv.fr/static/packages/chart.js?v=6.5.2",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/static\/packages\/chart.js (v)",
 							"method": "GET",
@@ -1051,7 +1119,7 @@
 							"otherinfo": "The following pattern was used: \\bWHERE\\b and was detected 8 times, the first in likely comment: \"// The rotation of the chart, where the first data arc begins.\", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "171",
+							"id": "168",
 							"uri": "https://convergence.esante.gouv.fr/static/packages/chart.js?v=6.5.2",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/static\/packages\/chart.js (v)",
 							"method": "GET",
@@ -1061,7 +1129,7 @@
 							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"/**\n\t * This property holds whether this platform is enabled for the current environment.\n\t * Currently used by platform.js to s\", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "174",
+							"id": "171",
 							"uri": "https://convergence.esante.gouv.fr/static/packages/chart.js?v=6.5.2",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/static\/packages\/chart.js (v)",
 							"method": "GET",
@@ -1071,7 +1139,7 @@
 							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected 42 times, the first in likely comment: \"/**\n * Provided for backward compatibility, use Chart.helpers.callback instead.\n * @function Chart.helpers.callCallback\n * @depr\", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "173",
+							"id": "170",
 							"uri": "https://convergence.esante.gouv.fr/static/packages/chart.js?v=6.5.2",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/static\/packages\/chart.js (v)",
 							"method": "GET",
@@ -1081,7 +1149,7 @@
 							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 40 times, the first in likely comment: \"/*\n\tthis function routes a model to all other models.\n\n\tall functions that are routed have a property `.conversion` attached\n\tto\", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "168",
+							"id": "165",
 							"uri": "https://convergence.esante.gouv.fr/static/packages/chart.js?v=6.5.2",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/static\/packages\/chart.js (v)",
 							"method": "GET",
@@ -1098,7 +1166,7 @@
 					"reference": "",
 					"cweid": "615",
 					"wascid": "13",
-					"sourceid": "155"
+					"sourceid": "177"
 				},
 				{
 					"pluginid": "10109",
@@ -1111,7 +1179,7 @@
 					"desc": "<p>The application appears to be a modern web application. If you need to explore it automatically then the Client Spider may well be more effective than the standard one.</p>",
 					"instances":[ 
 						{
-							"id": "22",
+							"id": "20",
 							"uri": "https://convergence.esante.gouv.fr",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr",
 							"method": "GET",
@@ -1121,7 +1189,7 @@
 							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
 						},
 						{
-							"id": "23",
+							"id": "83",
 							"uri": "https://convergence.esante.gouv.fr/",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/",
 							"method": "GET",
@@ -1131,7 +1199,7 @@
 							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
 						},
 						{
-							"id": "91",
+							"id": "105",
 							"uri": "https://convergence.esante.gouv.fr/login/convergence/etabsante",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/login\/convergence\/etabsante",
 							"method": "GET",
@@ -1141,7 +1209,7 @@
 							"otherinfo": "A noScript tag has been found, which is an indication that the application works differently with JavaScript enabled compared to when it is not."
 						},
 						{
-							"id": "101",
+							"id": "127",
 							"uri": "https://convergence.esante.gouv.fr/login/convergence/region",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/login\/convergence\/region",
 							"method": "GET",
@@ -1151,7 +1219,7 @@
 							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
 						},
 						{
-							"id": "141",
+							"id": "55",
 							"uri": "https://convergence.esante.gouv.fr/sitemap.xml/",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/sitemap.xml\/",
 							"method": "GET",
@@ -1168,7 +1236,7 @@
 					"reference": "",
 					"cweid": "-1",
 					"wascid": "-1",
-					"sourceid": "1"
+					"sourceid": "9"
 				},
 				{
 					"pluginid": "10049",
@@ -1181,7 +1249,7 @@
 					"desc": "<p>The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.</p>",
 					"instances":[ 
 						{
-							"id": "73",
+							"id": "46",
 							"uri": "https://convergence.esante.gouv.fr/convergence/home/",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/convergence\/home\/",
 							"method": "GET",
@@ -1198,7 +1266,7 @@
 					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
 					"cweid": "524",
 					"wascid": "13",
-					"sourceid": "70"
+					"sourceid": "81"
 				},
 				{
 					"pluginid": "10015",
@@ -1211,7 +1279,17 @@
 					"desc": "<p>The cache-control header has not been set properly or is missing, allowing the browser and proxies to cache content. For static assets like css, js, or image files this might be intended, however, the resources should be reviewed to ensure that no sensitive content will be cached.</p>",
 					"instances":[ 
 						{
-							"id": "7",
+							"id": "14",
+							"uri": "https://convergence.esante.gouv.fr",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr",
+							"method": "GET",
+							"param": "cache-control",
+							"attack": "",
+							"evidence": "max-age=55",
+							"otherinfo": ""
+						},
+						{
+							"id": "11",
 							"uri": "https://convergence.esante.gouv.fr",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr",
 							"method": "GET",
@@ -1221,7 +1299,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "9",
+							"id": "71",
 							"uri": "https://convergence.esante.gouv.fr/",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/",
 							"method": "GET",
@@ -1231,27 +1309,17 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "85",
-							"uri": "https://convergence.esante.gouv.fr/login/convergence/etabsante",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/login\/convergence\/etabsante",
+							"id": "52",
+							"uri": "https://convergence.esante.gouv.fr/mentions-legales/",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/mentions-legales\/",
 							"method": "GET",
 							"param": "cache-control",
 							"attack": "",
-							"evidence": "",
+							"evidence": "max-age=60",
 							"otherinfo": ""
 						},
 						{
-							"id": "88",
-							"uri": "https://convergence.esante.gouv.fr/login/convergence/region",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/login\/convergence\/region",
-							"method": "GET",
-							"param": "cache-control",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
-						},
-						{
-							"id": "48",
+							"id": "3",
 							"uri": "https://convergence.esante.gouv.fr/robots.txt",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/robots.txt",
 							"method": "GET",
@@ -1281,7 +1349,7 @@
 					"desc": "<p>Specifies how and where the data would be used. For instance, if the value is audio, then the requested resource must be audio data and not any other type of resource.</p>",
 					"instances":[ 
 						{
-							"id": "46",
+							"id": "29",
 							"uri": "https://convergence.esante.gouv.fr",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr",
 							"method": "GET",
@@ -1291,19 +1359,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "40",
-							"uri": "https://convergence.esante.gouv.fr/",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/",
-							"method": "GET",
-							"param": "Sec-Fetch-Dest",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
-						},
-						{
-							"id": "58",
-							"uri": "https://convergence.esante.gouv.fr/robots.txt",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/robots.txt",
+							"id": "44",
+							"uri": "https://convergence.esante.gouv.fr/convergence/home/",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/convergence\/home\/",
 							"method": "GET",
 							"param": "Sec-Fetch-Dest",
 							"attack": "",
@@ -1311,14 +1369,14 @@
 							"otherinfo": ""
 						}
 					],
-					"count": "3",
+					"count": "2",
 					"systemic": false,
 					"solution": "<p>Ensure that Sec-Fetch-Dest header is included in request headers.</p>",
 					"otherinfo": "",
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Dest</p>",
 					"cweid": "352",
 					"wascid": "9",
-					"sourceid": "6"
+					"sourceid": "1"
 				},
 				{
 					"pluginid": "90005",
@@ -1331,7 +1389,7 @@
 					"desc": "<p>Allows to differentiate between requests for navigating between HTML pages and requests for loading resources like images, audio etc.</p>",
 					"instances":[ 
 						{
-							"id": "45",
+							"id": "26",
 							"uri": "https://convergence.esante.gouv.fr",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr",
 							"method": "GET",
@@ -1341,19 +1399,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "39",
-							"uri": "https://convergence.esante.gouv.fr/",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/",
-							"method": "GET",
-							"param": "Sec-Fetch-Mode",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
-						},
-						{
-							"id": "57",
-							"uri": "https://convergence.esante.gouv.fr/robots.txt",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/robots.txt",
+							"id": "43",
+							"uri": "https://convergence.esante.gouv.fr/convergence/home/",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/convergence\/home\/",
 							"method": "GET",
 							"param": "Sec-Fetch-Mode",
 							"attack": "",
@@ -1361,14 +1409,14 @@
 							"otherinfo": ""
 						}
 					],
-					"count": "3",
+					"count": "2",
 					"systemic": false,
 					"solution": "<p>Ensure that Sec-Fetch-Mode header is included in request headers.</p>",
 					"otherinfo": "",
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Mode</p>",
 					"cweid": "352",
 					"wascid": "9",
-					"sourceid": "6"
+					"sourceid": "9"
 				},
 				{
 					"pluginid": "90005",
@@ -1381,7 +1429,7 @@
 					"desc": "<p>Specifies the relationship between request initiator's origin and target's origin.</p>",
 					"instances":[ 
 						{
-							"id": "43",
+							"id": "25",
 							"uri": "https://convergence.esante.gouv.fr",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr",
 							"method": "GET",
@@ -1391,19 +1439,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "38",
-							"uri": "https://convergence.esante.gouv.fr/",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/",
-							"method": "GET",
-							"param": "Sec-Fetch-Site",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
-						},
-						{
-							"id": "56",
-							"uri": "https://convergence.esante.gouv.fr/robots.txt",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/robots.txt",
+							"id": "42",
+							"uri": "https://convergence.esante.gouv.fr/convergence/home/",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/convergence\/home\/",
 							"method": "GET",
 							"param": "Sec-Fetch-Site",
 							"attack": "",
@@ -1411,14 +1449,14 @@
 							"otherinfo": ""
 						}
 					],
-					"count": "3",
+					"count": "2",
 					"systemic": false,
 					"solution": "<p>Ensure that Sec-Fetch-Site header is included in request headers.</p>",
 					"otherinfo": "",
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Site</p>",
 					"cweid": "352",
 					"wascid": "9",
-					"sourceid": "6"
+					"sourceid": "9"
 				},
 				{
 					"pluginid": "90005",
@@ -1431,7 +1469,7 @@
 					"desc": "<p>Specifies if a navigation request was initiated by a user.</p>",
 					"instances":[ 
 						{
-							"id": "47",
+							"id": "30",
 							"uri": "https://convergence.esante.gouv.fr",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr",
 							"method": "GET",
@@ -1441,19 +1479,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "41",
-							"uri": "https://convergence.esante.gouv.fr/",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/",
-							"method": "GET",
-							"param": "Sec-Fetch-User",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
-						},
-						{
-							"id": "60",
-							"uri": "https://convergence.esante.gouv.fr/robots.txt",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/robots.txt",
+							"id": "45",
+							"uri": "https://convergence.esante.gouv.fr/convergence/home/",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/convergence\/home\/",
 							"method": "GET",
 							"param": "Sec-Fetch-User",
 							"attack": "",
@@ -1461,14 +1489,14 @@
 							"otherinfo": ""
 						}
 					],
-					"count": "3",
+					"count": "2",
 					"systemic": false,
 					"solution": "<p>Ensure that Sec-Fetch-User header is included in user initiated requests.</p>",
 					"otherinfo": "",
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-User</p>",
 					"cweid": "352",
 					"wascid": "9",
-					"sourceid": "6"
+					"sourceid": "1"
 				},
 				{
 					"pluginid": "10112",
@@ -1481,7 +1509,7 @@
 					"desc": "<p>The given response has been identified as containing a session management token. The 'Other Info' field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to \"Auto-Detect\" then this rule will change the session management to use the tokens identified.</p>",
 					"instances":[ 
 						{
-							"id": "1",
+							"id": "8",
 							"uri": "https://convergence.esante.gouv.fr",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr",
 							"method": "GET",
@@ -1491,7 +1519,7 @@
 							"otherinfo": "cookie:sessionid"
 						},
 						{
-							"id": "6",
+							"id": "69",
 							"uri": "https://convergence.esante.gouv.fr/",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/",
 							"method": "GET",
@@ -1501,7 +1529,7 @@
 							"otherinfo": "cookie:sessionid"
 						},
 						{
-							"id": "74",
+							"id": "90",
 							"uri": "https://convergence.esante.gouv.fr/accounts/register/etablissement-sante/step/editeur_identite",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/accounts\/register\/etablissement-sante\/step\/editeur_identite",
 							"method": "GET",
@@ -1511,17 +1539,7 @@
 							"otherinfo": "cookie:sessionid"
 						},
 						{
-							"id": "76",
-							"uri": "https://convergence.esante.gouv.fr/certification-des-dispositifs-medicaux-numeriques",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/certification-des-dispositifs-medicaux-numeriques",
-							"method": "GET",
-							"param": "sessionid",
-							"attack": "",
-							"evidence": "sessionid",
-							"otherinfo": "cookie:sessionid"
-						},
-						{
-							"id": "71",
+							"id": "40",
 							"uri": "https://convergence.esante.gouv.fr/convergence/home/",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/convergence\/home\/",
 							"method": "GET",
@@ -1531,27 +1549,37 @@
 							"otherinfo": "cookie:sessionid"
 						},
 						{
+							"id": "99",
+							"uri": "https://convergence.esante.gouv.fr/glossaire/",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/glossaire\/",
+							"method": "GET",
+							"param": "sessionid",
+							"attack": "",
+							"evidence": "sessionid",
+							"otherinfo": "cookie:sessionid"
+						},
+						{
+							"id": "94",
+							"uri": "https://convergence.esante.gouv.fr/login/convergence/etabsante",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/login\/convergence\/etabsante",
+							"method": "GET",
+							"param": "sessionid",
+							"attack": "",
+							"evidence": "sessionid",
+							"otherinfo": "cookie:sessionid"
+						},
+						{
+							"id": "50",
+							"uri": "https://convergence.esante.gouv.fr/mentions-legales/",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/mentions-legales\/",
+							"method": "GET",
+							"param": "sessionid",
+							"attack": "",
+							"evidence": "sessionid",
+							"otherinfo": "cookie:sessionid"
+						},
+						{
 							"id": "65",
-							"uri": "https://convergence.esante.gouv.fr/doctrine-du-numerique-en-sante",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/doctrine-du-numerique-en-sante",
-							"method": "GET",
-							"param": "sessionid",
-							"attack": "",
-							"evidence": "sessionid",
-							"otherinfo": "cookie:sessionid"
-						},
-						{
-							"id": "61",
-							"uri": "https://convergence.esante.gouv.fr/mon-espace-sante",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/mon-espace-sante",
-							"method": "GET",
-							"param": "sessionid",
-							"attack": "",
-							"evidence": "sessionid",
-							"otherinfo": "cookie:sessionid"
-						},
-						{
-							"id": "75",
 							"uri": "https://convergence.esante.gouv.fr/openid/authenticate",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/openid\/authenticate",
 							"method": "GET",
@@ -1561,7 +1589,7 @@
 							"otherinfo": "cookie:sessionid"
 						},
 						{
-							"id": "44",
+							"id": "0",
 							"uri": "https://convergence.esante.gouv.fr/robots.txt",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/robots.txt",
 							"method": "GET",
@@ -1571,19 +1599,9 @@
 							"otherinfo": "cookie:sessionid"
 						},
 						{
-							"id": "64",
-							"uri": "https://convergence.esante.gouv.fr/segur-du-numerique-en-sante-vague1-sf",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/segur-du-numerique-en-sante-vague1-sf",
-							"method": "GET",
-							"param": "sessionid",
-							"attack": "",
-							"evidence": "sessionid",
-							"otherinfo": "cookie:sessionid"
-						},
-						{
-							"id": "0",
-							"uri": "https://convergence.esante.gouv.fr/sitemap.xml",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/sitemap.xml",
+							"id": "47",
+							"uri": "https://convergence.esante.gouv.fr/sitemap.xml/",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/sitemap.xml\/",
 							"method": "GET",
 							"param": "sessionid",
 							"attack": "",
@@ -1591,14 +1609,14 @@
 							"otherinfo": "cookie:sessionid"
 						}
 					],
-					"count": "11",
+					"count": "10",
 					"systemic": false,
 					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
 					"otherinfo": "<p>cookie:sessionid</p>",
 					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/</p>",
 					"cweid": "-1",
 					"wascid": "-1",
-					"sourceid": "6"
+					"sourceid": "9"
 				},
 				{
 					"pluginid": "10049",
@@ -1611,7 +1629,17 @@
 					"desc": "<p>The response contents are storable by caching components such as proxy servers, and may be retrieved directly from the cache, rather than from the origin server by the caching servers, in response to similar requests from other users. If the response data is sensitive, personal or user-specific, this may result in sensitive information being leaked. In some cases, this may even result in a user gaining complete control of the session of another user, depending on the configuration of the caching components in use in their environment. This is primarily an issue where \"shared\" caching servers such as \"proxy\" caches are configured on the local network. This configuration is typically found in corporate or educational environments, for instance.</p>",
 					"instances":[ 
 						{
-							"id": "29",
+							"id": "31",
+							"uri": "https://convergence.esante.gouv.fr",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "max-age=55",
+							"otherinfo": ""
+						},
+						{
+							"id": "33",
 							"uri": "https://convergence.esante.gouv.fr",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr",
 							"method": "GET",
@@ -1621,9 +1649,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "25",
-							"uri": "https://convergence.esante.gouv.fr/",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/",
+							"id": "58",
+							"uri": "https://convergence.esante.gouv.fr/mentions-legales/",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/mentions-legales\/",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -1631,29 +1659,19 @@
 							"otherinfo": ""
 						},
 						{
+							"id": "67",
+							"uri": "https://convergence.esante.gouv.fr/openid/authenticate",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/openid\/authenticate",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						},
+						{
 							"id": "63",
-							"uri": "https://convergence.esante.gouv.fr/mon-espace-sante",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/mon-espace-sante",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
-						},
-						{
-							"id": "50",
-							"uri": "https://convergence.esante.gouv.fr/robots.txt",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/robots.txt",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
-						},
-						{
-							"id": "69",
-							"uri": "https://convergence.esante.gouv.fr/sitemap.xml",
-							"nodeName": "https:\/\/convergence.esante.gouv.fr\/sitemap.xml",
+							"uri": "https://convergence.esante.gouv.fr/sitemap.xml/",
+							"nodeName": "https:\/\/convergence.esante.gouv.fr\/sitemap.xml\/",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -1681,7 +1699,7 @@
 					"desc": "<p>This check looks at user-supplied input in query string parameters and POST data to identify where certain HTML attribute values might be controlled. This provides hot-spot detection for XSS (cross-site scripting) that will require further review by a security analyst to determine exploitability.</p>",
 					"instances":[ 
 						{
-							"id": "165",
+							"id": "160",
 							"uri": "https://convergence.esante.gouv.fr/accounts/reset/?profil=ans",
 							"nodeName": "https:\/\/convergence.esante.gouv.fr\/accounts\/reset\/ (profil)",
 							"method": "GET",
@@ -1698,7 +1716,7 @@
 					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html</p>",
 					"cweid": "20",
 					"wascid": "20",
-					"sourceid": "375"
+					"sourceid": "368"
 				}
 			]
 		}
